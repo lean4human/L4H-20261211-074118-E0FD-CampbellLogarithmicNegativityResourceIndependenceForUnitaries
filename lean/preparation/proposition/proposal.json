@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H_A$ and $H_B$ be nonzero finite-dimensional complex Hilbert spaces, and let $U$ be a unitary on $H_A\\otimes H_B$.",
+      "id": "gate-domain",
+      "lean_fragment": "  ∀ (dA dB : ℕ), 0 < dA → 0 < dB →\n    ∀ (U : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n      Uᴴ * U = 1 → U * Uᴴ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair of nonzero finite-dimensional local ancillas $H_{A'}$ and $H_{B'}$, let $V=U\\otimes I_{A'B'}$, reordered by the canonical permutation of tensor factors to act on $(H_A\\otimes H_{A'})\\otimes(H_B\\otimes H_{B'})$.",
+      "id": "local-ancillas",
+      "lean_fragment": "        let capacities (a b : ℕ) : EReal × EReal :=\n          let A := Fin dA × Fin (a + 1)\n          let B := Fin dB × Fin (b + 1)\n          let reorder := Equiv.prodProdProdComm (Fin dA) (Fin dB) (Fin (a + 1)) (Fin (b + 1))\n          let V : Matrix (A × B) (A × B) ℂ :=\n            Matrix.reindex reorder reorder\n              (U ⊗ₖ (1 : Matrix (Fin (a + 1) × Fin (b + 1))\n                (Fin (a + 1) × Fin (b + 1)) ℂ))\n          let output (X : Matrix (A × B) (A × B) ℂ) : Matrix (A × B) (A × B) ℂ :=\n            V * X * Vᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite with trace one.",
+      "id": "density",
+      "lean_fragment": "  let isDensity (I : Type) [Fintype I] (X : Matrix I I ℂ) : Prop :=\n    X.PosSemidef ∧ X.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$E_{\\mathrm{LN}}(\\rho)=\\log_2\\!\\bigl\\|\\rho^{\\Gamma_{BB'}}\\bigr\\|_1,\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X},$$\nwhere $\\Gamma_{BB'}$ is partial transposition on Bob’s entire system $H_B\\otimes H_{B'}$.",
+      "id": "log-negativity",
+      "lean_fragment": "  let logNegativity (A B : Type) [Fintype A] [Fintype B]\n      [DecidableEq A] [DecidableEq B] (X : Matrix (A × B) (A × B) ℂ) : ℝ :=\n    let pt : Matrix (A × B) (A × B) ℂ := fun i j => X (i.1, j.2) (j.1, i.2)\n    Real.logb 2 (RCLike.re (CFC.sqrt (ptᴴ * pt)).trace)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal D_{AA'BB'}$ be the set of all density matrices on this space, and let $\\mathcal S_{AA':BB'}$ be the convex hull of the product density matrices for the bipartition $AA':BB'$.",
+      "id": "separable-inputs",
+      "lean_fragment": "  let isSeparable (A B : Type) [Fintype A] [Fintype B]\n      (X : Matrix (A × B) (A × B) ℂ) : Prop :=\n    ∃ (n : ℕ) (p : Fin n → ℝ) (left : Fin n → Matrix A A ℂ)\n        (right : Fin n → Matrix B B ℂ),\n      (∀ t, 0 ≤ p t) ∧\n      (∑ t, p t = 1) ∧\n      (∀ t, isDensity A (left t) ∧ isDensity B (right t)) ∧\n      X = ∑ t, (p t : ℂ) • (left t ⊗ₖ right t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$E_{\\mathrm{LN}}(U)=\\sup_{H_{A'},H_{B'},\\,\\sigma\\in\\mathcal S_{AA':BB'}} E_{\\mathrm{LN}}(V\\sigma V^\\dagger),$$",
+      "id": "unassisted-capacity",
+      "lean_fragment": "          let unassisted : EReal :=\n            ⨆ (σ : Matrix (A × B) (A × B) ℂ)\n                (_ : isDensity (A × B) σ ∧ isSeparable A B σ),\n              (logNegativity A B (output σ) : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$E_{\\mathrm{LN}}^{D}(U)=\\sup_{H_{A'},H_{B'},\\,\\rho\\in\\mathcal D_{AA'BB'}}\\left(E_{\\mathrm{LN}}(V\\rho V^\\dagger)-E_{\\mathrm{LN}}(\\rho)\\right).$$",
+      "id": "assisted-capacity",
+      "lean_fragment": "          let assisted : EReal :=\n            ⨆ (ρ : Matrix (A × B) (A × B) ℂ) (_ : isDensity (A × B) ρ),\n              ((logNegativity A B (output ρ) - logNegativity A B ρ : ℝ) : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $E_{\\mathrm{LN}}^{D}(U)=E_{\\mathrm{LN}}(U)$ hold for every such pair of target spaces and every bipartite unitary $U$ on their tensor product?",
+      "id": "universal-equality",
+      "lean_fragment": "          (assisted, unassisted)\n        (⨆ (a : ℕ) (b : ℕ), (capacities a b).1) =\n          (⨆ (a : ℕ) (b : ℕ), (capacities a b).2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6209c7393c09d48774e8fa01976b074a081934a1",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares the supremum of output logarithmic negativity on separable inputs with the supremum of output minus input logarithmic negativity on all density matrices. Each optimization allows arbitrary positive finite local ancillary dimensions.",
+      "credit": "Earl T. Campbell proposed the all unitary equality in his 2010 paper. His Theorem Three establishes it for basic unitaries, including all two qubit gates. His two qutrit study provides numerical evidence.",
+      "motivation": "The problem asks whether shared entanglement already present in the input can increase the best gain in logarithmic negativity obtainable from a single use of a finite dimensional bipartite unitary. Local ancillary spaces are freely available in both protocols.",
+      "statement": "Let $H_A$ and $H_B$ be nonzero finite-dimensional complex Hilbert spaces, and let $U$ be a unitary on $H_A\\otimes H_B$. For each pair of nonzero finite-dimensional local ancillas $H_{A'}$ and $H_{B'}$, let $V=U\\otimes I_{A'B'}$, reordered by the canonical permutation of tensor factors to act on $(H_A\\otimes H_{A'})\\otimes(H_B\\otimes H_{B'})$. For a density matrix $\\rho$ on this space, set\n$$E_{\\mathrm{LN}}(\\rho)=\\log_2\\!\\bigl\\|\\rho^{\\Gamma_{BB'}}\\bigr\\|_1,\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X},$$\nwhere $\\Gamma_{BB'}$ is partial transposition on Bob’s entire system $H_B\\otimes H_{B'}$.\n\nLet $\\mathcal D_{AA'BB'}$ be the set of all density matrices on this space, and let $\\mathcal S_{AA':BB'}$ be the convex hull of the product density matrices for the bipartition $AA':BB'$. Define the unassisted and assisted capacities, respectively, by\n$$E_{\\mathrm{LN}}(U)=\\sup_{H_{A'},H_{B'},\\,\\sigma\\in\\mathcal S_{AA':BB'}} E_{\\mathrm{LN}}(V\\sigma V^\\dagger),$$\n$$E_{\\mathrm{LN}}^{D}(U)=\\sup_{H_{A'},H_{B'},\\,\\rho\\in\\mathcal D_{AA'BB'}}\\left(E_{\\mathrm{LN}}(V\\rho V^\\dagger)-E_{\\mathrm{LN}}(\\rho)\\right).$$\nDoes $E_{\\mathrm{LN}}^{D}(U)=E_{\\mathrm{LN}}(U)$ hold for every such pair of target spaces and every bipartite unitary $U$ on their tensor product?",
+      "title": "Campbell’s conjecture on resource independence of logarithmic negativity entangling capacity for bipartite unitaries"
+    },
+    "zh": {
+      "contribution": "形式化比较两类上确界。一类只允许可分输入，优化输出对数负性。另一类允许任意密度矩阵，优化输出对数负性减去输入对数负性的净增量。两类优化都允许任意正的有限局部辅助维数。",
+      "credit": "全体双体酉门的等式猜想由厄尔·坎贝尔在二零一零年提出。他的定理三证明了基本酉门的情形，其中包括所有双量子比特门。他还给出了双三能级酉门的数值证据。",
+      "motivation": "这个问题考察预先共享纠缠能否提高单次使用有限维双体酉门所能获得的最优对数负性增量。两种方案都可以自由选取局部辅助空间。",
+      "statement": "设 $H_A$ 和 $H_B$ 为非零有限维复希尔伯特空间，$U$ 为 $H_A\\otimes H_B$ 上的酉算符。对每一对非零有限维局部辅助空间 $H_{A'}$ 和 $H_{B'}$，记 $V=U\\otimes I_{A'B'}$，并按张量因子的自然置换将其视为作用于 $(H_A\\otimes H_{A'})\\otimes(H_B\\otimes H_{B'})$ 的酉算符。对该空间上的密度矩阵 $\\rho$，定义\n$$E_{\\mathrm{LN}}(\\rho)=\\log_2\\!\\bigl\\|\\rho^{\\Gamma_{BB'}}\\bigr\\|_1,\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X},$$\n其中 $\\Gamma_{BB'}$ 表示在 Bob 的整个系统 $H_B\\otimes H_{B'}$ 上取部分转置。\n\n设 $\\mathcal D_{AA'BB'}$ 为该空间上的全体密度矩阵，$\\mathcal S_{AA':BB'}$ 为按 $AA':BB'$ 划分的乘积密度矩阵的凸包。分别定义无先验纠缠辅助和有先验纠缠辅助的容量为\n$$E_{\\mathrm{LN}}(U)=\\sup_{H_{A'},H_{B'},\\,\\sigma\\in\\mathcal S_{AA':BB'}} E_{\\mathrm{LN}}(V\\sigma V^\\dagger),$$\n$$E_{\\mathrm{LN}}^{D}(U)=\\sup_{H_{A'},H_{B'},\\,\\rho\\in\\mathcal D_{AA'BB'}}\\left(E_{\\mathrm{LN}}(V\\rho V^\\dagger)-E_{\\mathrm{LN}}(\\rho)\\right).$$\n对每一对这样的目标空间及其张量积上的每个双体酉门 $U$，是否均有 $E_{\\mathrm{LN}}^{D}(U)=E_{\\mathrm{LN}}(U)$？",
+      "title": "Campbell 的双体酉门对数负性纠缠容量资源独立性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-074118-E0FD-CampbellLogarithmicNegativityResourceIndependenceForUnitaries",
+  "review_scope": {
+    "boundary_cases": "One dimensional targets and ancillas are allowed. Dimension zero is excluded for physical systems. Density matrices give positive trace norm after partial transpose, and identity gates give zero for both capacities.",
+    "correspondence": {
+      "conclusion": "The extended real supremum of the assisted net increase equals the extended real supremum of the output logarithmic negativity achievable on separable inputs.",
+      "correspondence": "The Lean proposition uses finite matrix indices, the canonical tensor factor permutation, positive trace one density operators, finite convex mixtures of product densities, and the trace of the positive square root for the trace norm.",
+      "definitions": "Section One on page two defines the two capacities in equations one and two. Equations four and five and the rescaling after equation six give the base two logarithm of the trace norm after transposing Bob’s factors.",
+      "hypotheses": "The gate is unitary on two nonzero finite dimensional complex target spaces. Each side may independently choose any positive finite ancillary dimension. The map is one conjugation by the gate tensored with ancillary identities.",
+      "reviewer": "site-review-zQojleVViHcD6CBQZTwXQiDN7hF0pXNDbGz1_NUVx4U",
+      "scope": "The target is Campbell’s unitary conjecture. The same paragraph also asks a distinct question for all completely positive trace preserving maps. The paper’s basic unitary theorem and the two qutrit numerical observations cover restricted cases.",
+      "source_statement": "Section Seven on page seven states the equality for all unitaries. Section Nine on page eight explicitly restates this open conjecture. The frozen manuscript asks the same question."
+    },
+    "dependencies": "The target imports Mathlib and uses general matrix, spectral, logarithm and supremum operations. It does not invoke a proof of the source conjecture. Section One and the ancillary convention in Figure One and Section Four supply the source definitions.",
+    "domains": "The two target dimensions are independent positive integers. Local ancillary dimensions are independently the successors of natural numbers. Both optimizations use the same pairwise grouping into Alice and Bob systems.",
+    "nonvacuity": "Every allowed dimension admits the identity gate and a product of local pure states. The unassisted and assisted input sets are therefore nonempty.",
+    "preparer": "site-publication-6209c7393c09d48774e8fa01976b074a081934a1",
+    "reviewer": "site-review-zQojleVViHcD6CBQZTwXQiDN7hF0pXNDbGz1_NUVx4U",
+    "source_sha256": "ba69bd69a27bf11ddb23bbec4c9e7a0c7886099da3b57ea9262cebc888a50934",
+    "target_digest": "22fce21fb9e5bc286143e686a552342bdf05ef1ee3cd91afbe57cb01c393cb93"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Earl T. Campbell"
+    ],
+    "locator": "Section Seven, page seven, opening paragraph and the displayed all-unitary equality. Section Nine, page eight, the paragraph restating the conjecture.",
+    "path": "README.md",
+    "prior_credit": "Earl T. Campbell proposed the conjecture for all bipartite unitaries and proved resource independence for basic unitaries in Theorem Three, including every two-qubit gate. His numerical study tested fifty two-qutrit gates.",
+    "revision": "6209c7393c09d48774e8fa01976b074a081934a1",
+    "sha256": "ba69bd69a27bf11ddb23bbec4c9e7a0c7886099da3b57ea9262cebc888a50934"
+  },
+  "source_digest": "ba69bd69a27bf11ddb23bbec4c9e7a0c7886099da3b57ea9262cebc888a50934",
+  "sources": {
+    "README.md": {
+      "sha256": "ba69bd69a27bf11ddb23bbec4c9e7a0c7886099da3b57ea9262cebc888a50934"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen Classical\nopen scoped BigOperators ComplexOrder Kronecker MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let isDensity (I : Type) [Fintype I] (X : Matrix I I ℂ) : Prop :=\n    X.PosSemidef ∧ X.trace = 1\n  let isSeparable (A B : Type) [Fintype A] [Fintype B]\n      (X : Matrix (A × B) (A × B) ℂ) : Prop :=\n    ∃ (n : ℕ) (p : Fin n → ℝ) (left : Fin n → Matrix A A ℂ)\n        (right : Fin n → Matrix B B ℂ),\n      (∀ t, 0 ≤ p t) ∧\n      (∑ t, p t = 1) ∧\n      (∀ t, isDensity A (left t) ∧ isDensity B (right t)) ∧\n      X = ∑ t, (p t : ℂ) • (left t ⊗ₖ right t)\n  let logNegativity (A B : Type) [Fintype A] [Fintype B]\n      [DecidableEq A] [DecidableEq B] (X : Matrix (A × B) (A × B) ℂ) : ℝ :=\n    let pt : Matrix (A × B) (A × B) ℂ := fun i j => X (i.1, j.2) (j.1, i.2)\n    Real.logb 2 (RCLike.re (CFC.sqrt (ptᴴ * pt)).trace)\n  ∀ (dA dB : ℕ), 0 < dA → 0 < dB →\n    ∀ (U : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n      Uᴴ * U = 1 → U * Uᴴ = 1 →\n        let capacities (a b : ℕ) : EReal × EReal :=\n          let A := Fin dA × Fin (a + 1)\n          let B := Fin dB × Fin (b + 1)\n          let reorder := Equiv.prodProdProdComm (Fin dA) (Fin dB) (Fin (a + 1)) (Fin (b + 1))\n          let V : Matrix (A × B) (A × B) ℂ :=\n            Matrix.reindex reorder reorder\n              (U ⊗ₖ (1 : Matrix (Fin (a + 1) × Fin (b + 1))\n                (Fin (a + 1) × Fin (b + 1)) ℂ))\n          let output (X : Matrix (A × B) (A × B) ℂ) : Matrix (A × B) (A × B) ℂ :=\n            V * X * Vᴴ\n          let assisted : EReal :=\n            ⨆ (ρ : Matrix (A × B) (A × B) ℂ) (_ : isDensity (A × B) ρ),\n              ((logNegativity A B (output ρ) - logNegativity A B ρ : ℝ) : EReal)\n          let unassisted : EReal :=\n            ⨆ (σ : Matrix (A × B) (A × B) ℂ)\n                (_ : isDensity (A × B) σ ∧ isSeparable A B σ),\n              (logNegativity A B (output σ) : EReal)\n          (assisted, unassisted)\n        (⨆ (a : ℕ) (b : ℕ), (capacities a b).1) =\n          (⨆ (a : ℕ) (b : ℕ), (capacities a b).2)\n",
+    "state": "preparing",
+    "target_digest": "22fce21fb9e5bc286143e686a552342bdf05ef1ee3cd91afbe57cb01c393cb93"
+  },
+  "target_id": "proposition"
+}
