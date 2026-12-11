@@ -24,6 +24,30 @@
           "value": "这个猜想考察当两种方案都能使用任意有限维的局部辅助系统时，预先共享纠缠能否提高单次使用任意有限维双体酉门所能获得的最大对数负性增量。"
         }
       },
+      "review": {
+        "boundary_cases": "One dimensional targets and ancillas are allowed. Dimension zero is excluded for physical systems. Density matrices give positive trace norm after partial transpose, and identity gates give zero for both capacities.",
+        "correspondence": {
+          "conclusion": "The extended real supremum of the assisted net increase equals the extended real supremum of the output logarithmic negativity achievable on separable inputs.",
+          "correspondence": "The Lean proposition uses finite matrix indices, the canonical tensor factor permutation, positive trace one density operators, finite convex mixtures of product densities, and the trace of the positive square root for the trace norm.",
+          "definitions": "Section One on page two defines the two capacities in equations one and two. Equations four and five and the rescaling after equation six give the base two logarithm of the trace norm after transposing Bob’s factors.",
+          "hypotheses": "The gate is unitary on two nonzero finite dimensional complex target spaces. Each side may independently choose any positive finite ancillary dimension. The map is one conjugation by the gate tensored with ancillary identities.",
+          "reviewer": "site-review-zQojleVViHcD6CBQZTwXQiDN7hF0pXNDbGz1_NUVx4U",
+          "scope": "The target is Campbell’s unitary conjecture. The same paragraph also asks a distinct question for all completely positive trace preserving maps. The paper’s basic unitary theorem and the two qutrit numerical observations cover restricted cases.",
+          "source_statement": "Section Seven on page seven states the equality for all unitaries. Section Nine on page eight explicitly restates this open conjecture. The frozen manuscript asks the same question."
+        },
+        "dependencies": "The target imports Mathlib and uses general matrix, spectral, logarithm and supremum operations. It does not invoke a proof of the source conjecture. Section One and the ancillary convention in Figure One and Section Four supply the source definitions.",
+        "domains": "The two target dimensions are independent positive integers. Local ancillary dimensions are independently the successors of natural numbers. Both optimizations use the same pairwise grouping into Alice and Bob systems.",
+        "evidence": {
+          "audit_sha256": "90b02e8735c5d451c40cd552e305cc9b3544751b2fe98528f69f5a0ec54e22ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "53e3750be25f9ed06d0f4bfcda438e9178fc217ec5b29c03dec80d434e460430"
+        },
+        "nonvacuity": "Every allowed dimension admits the identity gate and a product of local pure states. The unassisted and assisted input sets are therefore nonempty.",
+        "preparer": "site-publication-6209c7393c09d48774e8fa01976b074a081934a1",
+        "reviewer": "site-review-zQojleVViHcD6CBQZTwXQiDN7hF0pXNDbGz1_NUVx4U",
+        "source_sha256": "ba69bd69a27bf11ddb23bbec4c9e7a0c7886099da3b57ea9262cebc888a50934",
+        "target_digest": "22fce21fb9e5bc286143e686a552342bdf05ef1ee3cd91afbe57cb01c393cb93"
+      },
       "source": {
         "authors": [
           "Earl T. Campbell"
@@ -34,7 +58,7 @@
         "revision": "6209c7393c09d48774e8fa01976b074a081934a1",
         "sha256": "ba69bd69a27bf11ddb23bbec4c9e7a0c7886099da3b57ea9262cebc888a50934"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22fce21fb9e5bc286143e686a552342bdf05ef1ee3cd91afbe57cb01c393cb93"
     }
   }

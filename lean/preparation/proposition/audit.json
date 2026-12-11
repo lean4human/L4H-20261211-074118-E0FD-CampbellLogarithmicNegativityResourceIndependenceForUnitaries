@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimensions equal to one are included on either or both sides. The two target dimensions may differ.",
+      "clause": "gate-domain",
+      "conclusion": "The capacity equality is required for every admissible gate in every admissible pair of local dimensions.",
+      "definitions": "A pair of finite orthonormal bases identifies the complex target tensor product with the product of the two finite index sets.",
+      "dependencies": "Section Four uses separate Alice and Bob dimensions. The target uses Mathlib finite types and complex matrix adjoints.",
+      "hypotheses": "Both adjoint products of the square complex matrix must be the identity. This is the usual unitarity condition.",
+      "nonvacuity": "The identity matrix satisfies both unitarity equations in every permitted target dimension.",
+      "quantifiers": "The proposition universally quantifies the two positive target dimensions independently and then every unitary matrix on their tensor product.",
+      "scope_and_credit": "Section Seven explicitly says all unitaries, confirming Campbell’s broader conjecture beyond the class of basic gates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero values of the two natural number parameters give one dimensional local ancillas. No uniform ancillary dimension cap is imposed.",
+      "clause": "local-ancillas",
+      "conclusion": "The output is conjugation by the extended unitary on the same bipartition used for the input.",
+      "definitions": "The extension is the Kronecker product of the gate and the identity, with matrix indices permuted into the Alice plus ancilla and Bob plus ancilla order.",
+      "dependencies": "Figure One and the ancillary discussion in Section Four give the physical extension. The target uses a canonical product equivalence and Mathlib matrix reindexing.",
+      "hypotheses": "Each ancillary dimension is the successor of a natural number, and the gate acts once with identity on both ancillary systems.",
+      "nonvacuity": "For every allowed target and gate there is at least the pair of one dimensional ancillary spaces, with physical inputs on the resulting space.",
+      "quantifiers": "For a fixed gate both capacities range over every independent pair of positive finite ancillary dimensions. The final two nested suprema implement this range.",
+      "scope_and_credit": "The same free local ancillary resources are present on both sides of Campbell’s comparison. The difference is availability of shared prior entanglement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one excludes the zero operator, while positivity permits singular states and in particular rank one pure states.",
+      "clause": "density",
+      "conclusion": "The density predicate restricts each supremum to physical states, with separability as an additional condition only on the unassisted inputs.",
+      "definitions": "The Lean predicate combines positive semidefiniteness and trace equal to one, which is the usual density operator definition.",
+      "dependencies": "Section One refers to physical density matrices. Mathlib supplies matrix positivity and the matrix trace.",
+      "hypotheses": "The input and output spaces are the same finite bipartite space. Unitary conjugation preserves positivity and trace.",
+      "nonvacuity": "Each allowed finite nonempty system has a basis vector projector of trace one, so the state predicates have witnesses.",
+      "quantifiers": "The predicate applies to every finite complex square matrix of the appropriate size and is used for both global and local density operators.",
+      "scope_and_credit": "The density condition implements the physical state domain of Campbell’s equations one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Partial transpose preserves trace and Hermiticity, so trace norm is at least one on density inputs. A positive partial transpose of trace one has logarithmic negativity zero.",
+      "clause": "log-negativity",
+      "conclusion": "The formula gives logarithmic negativity, obtained by applying Campbell’s rescaling to the negativity from equation four using the trace norm in equation five.",
+      "definitions": "The index substitution swaps Bob’s row and column entries while fixing Alice’s entries. The trace of the positive square root of the adjoint product yields the trace norm.",
+      "dependencies": "Section One supplies the partial transpose, trace norm and base two rescaling. Mathlib supplies the continuous functional calculus square root and real logarithm.",
+      "hypotheses": "Both local systems in this formula include their ancillas. The real trace is taken after the matrix square root, and the logarithm has base two.",
+      "nonvacuity": "Product density matrices on the two local sides have positive partial transpose, trace norm one after partial transpose, and a well defined logarithm.",
+      "quantifiers": "The same logarithmic negativity function is evaluated on every assisted input and on every output occurring in either capacity.",
+      "scope_and_credit": "This is the logarithmic negativity used in Campbell’s displayed conjecture, including the whole Bob target and ancillary system in the transpose.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list cannot have total weight one. A single product term with weight one is allowed, as are zero weights in a longer list.",
+      "clause": "separable-inputs",
+      "conclusion": "The separability constraint is imposed across the grouped Alice and Bob systems and is used in the unassisted supremum.",
+      "definitions": "The predicate specifies nonnegative weights with sum one and a weighted sum of Kronecker products, giving exactly the convex hull of product density matrices.",
+      "dependencies": "Equation one of Section One uses the set of separable density matrices. The target unfolds the conventional finite dimensional convex hull definition.",
+      "hypotheses": "Local factors are density matrices on the enlarged local systems. The weights are real probabilities embedded into the complex matrix scalars.",
+      "nonvacuity": "A product of two normalized local basis projectors witnesses separability with exactly one term of weight one.",
+      "quantifiers": "A state is separable if there exists a finite list of real weights and pairs of local density matrices satisfying the stated conditions.",
+      "scope_and_credit": "Separable refers to the Alice versus Bob cut and still permits arbitrary correlations between a target and ancillary space within the same side.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One dimensional ancillas are admissible and the identity gate gives output logarithmic negativity zero for every separable input.",
+      "clause": "unassisted-capacity",
+      "conclusion": "Equation one takes the supremum of output entanglement alone over separable inputs. The frozen formula evaluates the same objective.",
+      "definitions": "The unassisted objective is the logarithmic negativity of the state obtained by conjugating the separable input by the extended gate.",
+      "dependencies": "The row uses the frozen formulas for the unitary output, logarithmic negativity and separability. Its capacity definition is from equation one.",
+      "hypotheses": "The input must have trace one, be positive semidefinite, and admit the finite convex mixture specified by the separability predicate.",
+      "nonvacuity": "Every admissible space admits a product density matrix, supplying a real output objective in the unassisted optimization.",
+      "quantifiers": "For each auxiliary dimension pair every separable density input is considered, and the second component is then optimized over all pairs.",
+      "scope_and_credit": "Unassisted concerns shared entanglement as a resource. Both protocols still have access to local ancillas in Campbell’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unassisted inputs are also eligible and have zero input logarithmic negativity. For an identity gate every input has zero net gain.",
+      "clause": "assisted-capacity",
+      "conclusion": "The optimized gain is precisely the resource assisted capacity in equation two of Section One.",
+      "definitions": "The assisted objective subtracts the logarithmic negativity of that same input from its output logarithmic negativity, before coercion to extended reals.",
+      "dependencies": "Equation two supplies the subtraction, and the positive square root and logarithm used in both terms are those already defined in the frozen target.",
+      "hypotheses": "The input is constrained only to be a physical density matrix, and both terms use the same partition and the same entanglement measure.",
+      "nonvacuity": "The assisted domain contains a product density matrix at every allowed dimension pair, and it also permits entangled inputs when the local dimensions allow them.",
+      "quantifiers": "For each auxiliary dimension pair every density matrix is considered and the first component is optimized over all dimension pairs.",
+      "scope_and_credit": "The availability of prior shared entanglement is represented by unrestricted density inputs, without any additional required amount of entanglement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Basic unitaries supply genuine special cases. Dimension one and unequal dimensions stay within the domain, and no optimizer or fixed ancilla bound is imposed.",
+      "clause": "universal-equality",
+      "conclusion": "The proposition asserts equality, in the order assisted then unassisted. A strict assisted advantage for one finite dimensional unitary would refute this universal assertion.",
+      "definitions": "The first component of the capacity pair is assisted and the second is unassisted. Extended real suprema retain the full ordered supremum without assuming attainment.",
+      "dependencies": "The equality uses the local definitions in the target. Section Seven states it and Section Nine reiterates it as an open problem.",
+      "hypotheses": "Both capacities share the same gate domain and free local ancillary convention. There are no restrictions to basic gates, equal sides, or qutrit dimensions.",
+      "nonvacuity": "Identity gates and separable density inputs witness that neither the gate domain nor either optimization domain is empty.",
+      "quantifiers": "For every admissible unitary and target dimension pair, the left and right nested suprema each run over all finite positive auxiliary dimension pairs.",
+      "scope_and_credit": "Campbell is the proposer. The fixed measure and prepare counterexample answers the separate all channels clause, while Theorem Three gives equality for basic gates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "53e3750be25f9ed06d0f4bfcda438e9178fc217ec5b29c03dec80d434e460430",
+  "repository": "lean4human/L4H-20261211-074118-E0FD-CampbellLogarithmicNegativityResourceIndependenceForUnitaries",
+  "reviewer_operation": "site-review-zQojleVViHcD6CBQZTwXQiDN7hF0pXNDbGz1_NUVx4U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen proposition matches the displayed conjecture in Section Seven on page seven, which Campbell restates in Section Nine on page eight. The eight clauses account for the gate domain, local ancillary systems and their action, density and separability predicates, the base two partial transpose trace norm, both capacity objectives and both full ancillary suprema, and their universal equality. Figure One, Section One and Section Four supply the definitions. The wider completely positive trace preserving question, basic unitary theorem and two qutrit evidence have distinct scopes.",
+  "source_digest": "ba69bd69a27bf11ddb23bbec4c9e7a0c7886099da3b57ea9262cebc888a50934",
+  "target_id": "proposition"
+}
