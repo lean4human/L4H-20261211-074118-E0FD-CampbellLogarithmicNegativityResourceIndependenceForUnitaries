@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-074118-E0FD-CampbellLogarithmicNegativityResourceIndependenceForUnitaries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H_A$ and $H_B$ be nonzero finite-dimensional complex Hilbert spaces, and let $U$ be a unitary on $H_A\\otimes H_B$. For each pair of nonzero finite-dimensional local ancillas $H_{A'}$ and $H_{B'}$, let $V=U\\otimes I_{A'B'}$, reordered by the canonical permutation of tensor factors to act on $(H_A\\otimes H_{A'})\\otimes(H_B\\otimes H_{B'})$. For a density matrix $\\rho$ on this space, set\n$$E_{\\mathrm{LN}}(\\rho)=\\log_2\\!\\bigl\\|\\rho^{\\Gamma_{BB'}}\\bigr\\|_1,\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X},$$\nwhere $\\Gamma_{BB'}$ is partial transposition on Bob’s entire system $H_B\\otimes H_{B'}$.\n\nLet $\\mathcal D_{AA'BB'}$ be the set of all density matrices on this space, and let $\\mathcal S_{AA':BB'}$ be the convex hull of the product density matrices for the bipartition $AA':BB'$. Define the unassisted and assisted capacities, respectively, by\n$$E_{\\mathrm{LN}}(U)=\\sup_{H_{A'},H_{B'},\\,\\sigma\\in\\mathcal S_{AA':BB'}} E_{\\mathrm{LN}}(V\\sigma V^\\dagger),$$\n$$E_{\\mathrm{LN}}^{D}(U)=\\sup_{H_{A'},H_{B'},\\,\\rho\\in\\mathcal D_{AA'BB'}}\\left(E_{\\mathrm{LN}}(V\\rho V^\\dagger)-E_{\\mathrm{LN}}(\\rho)\\right).$$\nDoes $E_{\\mathrm{LN}}^{D}(U)=E_{\\mathrm{LN}}(U)$ hold for every such pair of target spaces and every bipartite unitary $U$ on their tensor product?",
+          "title": "Campbell’s conjecture on resource independence of logarithmic negativity entangling capacity for bipartite unitaries",
+          "value": "The conjecture asks whether prior shared entanglement can increase the maximal logarithmic negativity gain from one use of an arbitrary finite-dimensional bipartite unitary when both protocols have unrestricted finite local ancillas."
+        },
+        "zh": {
+          "statement": "设 $H_A$ 和 $H_B$ 为非零有限维复希尔伯特空间，$U$ 为 $H_A\\otimes H_B$ 上的酉算符。对每一对非零有限维局部辅助空间 $H_{A'}$ 和 $H_{B'}$，记 $V=U\\otimes I_{A'B'}$，并按张量因子的自然置换将其视为作用于 $(H_A\\otimes H_{A'})\\otimes(H_B\\otimes H_{B'})$ 的酉算符。对该空间上的密度矩阵 $\\rho$，定义\n$$E_{\\mathrm{LN}}(\\rho)=\\log_2\\!\\bigl\\|\\rho^{\\Gamma_{BB'}}\\bigr\\|_1,\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X},$$\n其中 $\\Gamma_{BB'}$ 表示在 Bob 的整个系统 $H_B\\otimes H_{B'}$ 上取部分转置。\n\n设 $\\mathcal D_{AA'BB'}$ 为该空间上的全体密度矩阵，$\\mathcal S_{AA':BB'}$ 为按 $AA':BB'$ 划分的乘积密度矩阵的凸包。分别定义无先验纠缠辅助和有先验纠缠辅助的容量为\n$$E_{\\mathrm{LN}}(U)=\\sup_{H_{A'},H_{B'},\\,\\sigma\\in\\mathcal S_{AA':BB'}} E_{\\mathrm{LN}}(V\\sigma V^\\dagger),$$\n$$E_{\\mathrm{LN}}^{D}(U)=\\sup_{H_{A'},H_{B'},\\,\\rho\\in\\mathcal D_{AA'BB'}}\\left(E_{\\mathrm{LN}}(V\\rho V^\\dagger)-E_{\\mathrm{LN}}(\\rho)\\right).$$\n对每一对这样的目标空间及其张量积上的每个双体酉门 $U$，是否均有 $E_{\\mathrm{LN}}^{D}(U)=E_{\\mathrm{LN}}(U)$？",
+          "title": "Campbell 的双体酉门对数负性纠缠容量资源独立性猜想",
+          "value": "这个猜想考察当两种方案都能使用任意有限维的局部辅助系统时，预先共享纠缠能否提高单次使用任意有限维双体酉门所能获得的最大对数负性增量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Earl T. Campbell"
+        ],
+        "locator": "Section Seven, page seven, opening paragraph and the displayed all-unitary equality. Section Nine, page eight, the paragraph restating the conjecture.",
+        "path": "README.md",
+        "prior_credit": "Earl T. Campbell proposed the conjecture for all bipartite unitaries and proved resource independence for basic unitaries in Theorem Three, including every two-qubit gate. His numerical study tested fifty two-qutrit gates.",
+        "revision": "6209c7393c09d48774e8fa01976b074a081934a1",
+        "sha256": "ba69bd69a27bf11ddb23bbec4c9e7a0c7886099da3b57ea9262cebc888a50934"
+      },
+      "state": "preparing",
+      "target_digest": "22fce21fb9e5bc286143e686a552342bdf05ef1ee3cd91afbe57cb01c393cb93"
+    }
+  }
 }
